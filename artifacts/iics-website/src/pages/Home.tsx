@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Code2, Database, Megaphone, Star, CheckCircle2, ChevronLeft, ChevronRight, Palette, Shield, TrendingUp, Trophy, Plus, Minus } from "lucide-react";
+import { ArrowRight, Code2, Database, Megaphone, Star, CheckCircle2, ChevronLeft, ChevronRight, Palette, Shield, TrendingUp, Trophy, Plus, Minus, GraduationCap } from "lucide-react";
 import { PageTransition } from "../components/PageTransition";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { courses, testmonials as testimonials } from "../data/mockData";
@@ -33,6 +33,65 @@ const awards = [
     desc: "IICS presented with the Most Valuable Educational Institution award, acknowledging our commitment to quality computer education across Delhi NCR.",
   },
 ];
+
+const placementRow1 = [
+  { name: "TCS", sector: "IT Services" },
+  { name: "Infosys", sector: "IT Services" },
+  { name: "Wipro", sector: "Technology" },
+  { name: "HCL Technologies", sector: "IT Services" },
+  { name: "Tech Mahindra", sector: "IT & BPO" },
+  { name: "Accenture", sector: "Consulting" },
+  { name: "Cognizant", sector: "IT Services" },
+  { name: "IBM India", sector: "Technology" },
+  { name: "Capgemini", sector: "IT Services" },
+  { name: "Mphasis", sector: "Software" },
+  { name: "NIIT Technologies", sector: "IT Training" },
+  { name: "Concentrix", sector: "BPO" },
+];
+
+const placementRow2 = [
+  { name: "Amazon India", sector: "E-Commerce" },
+  { name: "Flipkart", sector: "E-Commerce" },
+  { name: "Paytm", sector: "Fintech" },
+  { name: "Zomato", sector: "Tech Startup" },
+  { name: "MakeMyTrip", sector: "Travel Tech" },
+  { name: "HDFC Bank", sector: "Banking" },
+  { name: "ICICI Bank", sector: "Banking" },
+  { name: "Airtel", sector: "Telecom" },
+  { name: "Reliance Jio", sector: "Telecom" },
+  { name: "NIC (Govt.)", sector: "Government" },
+  { name: "BSNL", sector: "Government" },
+  { name: "Byju's", sector: "EdTech" },
+];
+
+function PlacementTicker({ direction, companies }: { direction: "left" | "right"; companies: { name: string; sector: string }[] }) {
+  const duplicated = [...companies, ...companies, ...companies];
+  return (
+    <div className="relative w-full overflow-hidden">
+      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+      <motion.div
+        className="flex gap-4 w-max"
+        animate={{ x: direction === "left" ? ["0%", "-33.33%"] : ["-33.33%", "0%"] }}
+        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+      >
+        {duplicated.map((company, idx) => (
+          <div key={idx}
+            className="flex items-center gap-3 px-6 py-4 bg-[var(--color-paper)] rounded-2xl border border-gray-100 hover:border-orange-300 hover:bg-orange-50 hover:shadow-md transition-all duration-300 group flex-shrink-0 cursor-default select-none"
+          >
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0 group-hover:scale-110 transition-transform">
+              {company.name.charAt(0)}
+            </div>
+            <div>
+              <div className="font-semibold text-[var(--color-ink)] text-sm whitespace-nowrap group-hover:text-orange-600 transition-colors">{company.name}</div>
+              <div className="text-xs text-gray-400 whitespace-nowrap">{company.sector}</div>
+            </div>
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
 
 const faqs = [
   {
@@ -220,6 +279,39 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Placement Wall */}
+      <section className="py-20 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 mb-12 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100 text-green-700 text-sm font-semibold mb-4 uppercase tracking-wider">
+            <GraduationCap size={16} />
+            Our Graduates Work At
+          </motion.div>
+          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+            className="text-4xl md:text-5xl font-serif font-medium mb-4">
+            500+ Hiring <span className="italic text-orange-600">Partners & Companies</span>
+          </motion.h2>
+          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+            className="text-gray-400 text-lg font-light max-w-2xl mx-auto">
+            IICS graduates are placed at India's top IT firms, MNCs, startups, and government organisations.
+          </motion.p>
+        </div>
+
+        {/* Row 1 — scrolls left */}
+        <PlacementTicker direction="left" companies={placementRow1} />
+
+        {/* Row 2 — scrolls right */}
+        <div className="mt-4">
+          <PlacementTicker direction="right" companies={placementRow2} />
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link to="/courses" className="inline-flex items-center gap-2 bg-orange-600 text-white px-8 py-4 rounded-full font-medium hover:bg-orange-700 transition-all shadow-lg shadow-orange-600/20">
+            Join Our Placed Students <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
 
