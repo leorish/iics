@@ -1,4 +1,19 @@
-export const courses = [
+export type Course = {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  duration: string;
+  image: string;
+  color: string;
+  category: string;
+  modules: string[];
+  skills: string[];
+  careers: string[];
+  highlights: string[];
+};
+
+export const courses: Course[] = [
   {
     id: "software-engineering",
     title: "Software Engineering",
@@ -7,6 +22,11 @@ export const courses = [
     duration: "12 Months",
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop",
     color: "from-blue-500 to-indigo-500",
+    category: "Software",
+    modules: ["Programming Fundamentals (C, C++)", "Object-Oriented Programming with Java", "Database Management (MySQL, Oracle)", "Web Technologies (HTML, CSS, JS)", "Software Development Life Cycle", "Project Work & Internship"],
+    skills: ["Java & Python Programming", "Database Design & SQL", "Version Control (Git)", "REST APIs & Microservices", "Agile & Scrum Methodologies"],
+    careers: ["Software Developer", "Backend Engineer", "Full Stack Developer", "System Analyst", "Junior Programmer"],
+    highlights: ["Live project experience", "Interview preparation included", "Industry mentors", "Placement assistance"],
   },
   {
     id: "multimedia-animation",
@@ -16,6 +36,11 @@ export const courses = [
     duration: "12 Months",
     image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2000&auto=format&fit=crop",
     color: "from-emerald-500 to-teal-500",
+    category: "Creative",
+    modules: ["Adobe Photoshop & Illustrator", "Adobe Premiere Pro & After Effects", "Autodesk Maya & 3Ds Max", "Motion Graphics & VFX", "Rigging, Texturing & Rendering", "Portfolio Development"],
+    skills: ["3D Modeling & Animation", "Video Editing & Color Grading", "Motion Graphics Design", "Visual Effects (VFX)", "Brand Identity Design"],
+    careers: ["3D Animator", "VFX Artist", "Motion Designer", "Video Editor", "Graphic Designer", "Game Designer"],
+    highlights: ["Industry-standard software training", "Portfolio building sessions", "Internship support", "Creative live projects"],
   },
   {
     id: "digital-marketing",
@@ -25,6 +50,11 @@ export const courses = [
     duration: "6 Months",
     image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?q=80&w=2074&auto=format&fit=crop",
     color: "from-orange-500 to-rose-500",
+    category: "Business",
+    modules: ["Search Engine Optimization (SEO)", "Google Ads & PPC Campaigns", "Social Media Marketing", "Content Marketing & Blogging", "Email & Affiliate Marketing", "Analytics & Reporting"],
+    skills: ["SEO & SEM Strategy", "Google Ads & Meta Ads", "Social Media Management", "Content Creation", "Data Analytics with GA4"],
+    careers: ["Digital Marketing Manager", "SEO Specialist", "Social Media Manager", "PPC Analyst", "Content Strategist"],
+    highlights: ["Google certification prep", "Live campaign management", "Agency-level tools access", "Freelancing guidance"],
   },
   {
     id: "ethical-hacking",
@@ -34,6 +64,11 @@ export const courses = [
     duration: "6 Months",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
     color: "from-red-500 to-rose-700",
+    category: "Technology",
+    modules: ["Networking Fundamentals & Protocols", "Linux for Security Professionals", "Vulnerability Assessment & Pen Testing", "Web Application Security", "Malware Analysis & Forensics", "CEH Exam Preparation"],
+    skills: ["Penetration Testing (Kali Linux)", "Network Scanning & Exploitation", "OWASP Top 10 Web Vulnerabilities", "Digital Forensics Basics", "Security Auditing & Compliance"],
+    careers: ["Cybersecurity Analyst", "Penetration Tester", "Security Consultant", "SOC Analyst", "Network Security Engineer"],
+    highlights: ["Hands-on labs with Kali Linux", "CEH certification prep", "Real-world attack simulations", "Bug bounty guidance"],
   },
   {
     id: "data-science",
@@ -43,6 +78,11 @@ export const courses = [
     duration: "8 Months",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
     color: "from-purple-500 to-violet-500",
+    category: "Technology",
+    modules: ["Python for Data Science", "Statistics & Mathematics for AI", "Machine Learning Algorithms", "Deep Learning & Neural Networks", "Power BI & Tableau Dashboards", "Capstone Projects"],
+    skills: ["Python (NumPy, Pandas, Scikit-learn)", "Machine Learning & Deep Learning", "Data Visualization (Power BI, Matplotlib)", "SQL & Big Data Concepts", "Model Deployment Basics"],
+    careers: ["Data Analyst", "Data Scientist", "ML Engineer", "Business Intelligence Analyst", "AI Research Associate"],
+    highlights: ["Industry dataset projects", "Kaggle competition guidance", "Mentorship by data professionals", "Portfolio of 5+ projects"],
   },
   {
     id: "stock-market",
@@ -52,6 +92,11 @@ export const courses = [
     duration: "4 Months",
     image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop",
     color: "from-green-500 to-emerald-600",
+    category: "Business",
+    modules: ["Basics of Stock Markets & SEBI", "Technical Analysis & Chart Reading", "Fundamental Analysis", "Options & Futures Trading", "Mutual Funds & Portfolio Management", "Paper Trading Practice"],
+    skills: ["Technical Chart Analysis", "Fundamental Valuation", "Risk Management Strategies", "Options & Derivatives", "Portfolio Construction"],
+    careers: ["Stock Trader", "Financial Advisor", "Investment Analyst", "Portfolio Manager", "Wealth Management Associate"],
+    highlights: ["Live market simulation", "Expert trader mentors", "Demat account guidance", "Research report writing"],
   },
   {
     id: "web-development",
@@ -61,6 +106,11 @@ export const courses = [
     duration: "6 Months",
     image: "https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2064&auto=format&fit=crop",
     color: "from-sky-500 to-blue-600",
+    category: "Technology",
+    modules: ["HTML5, CSS3 & Responsive Design", "JavaScript ES6+ & DOM Manipulation", "React.js & Component Architecture", "Node.js & Express Backend", "MongoDB & REST APIs", "Deployment & DevOps Basics"],
+    skills: ["Frontend: React, Tailwind CSS", "Backend: Node.js, Express", "Database: MongoDB, MySQL", "Version Control (Git & GitHub)", "Deployment (Vercel, Netlify)"],
+    careers: ["Frontend Developer", "Full Stack Developer", "React Developer", "UI Engineer", "Freelance Web Developer"],
+    highlights: ["Build 3 full-stack projects", "GitHub portfolio setup", "Freelancing strategies", "Interview mock sessions"],
   },
   {
     id: "tally",
@@ -70,6 +120,11 @@ export const courses = [
     duration: "3 Months",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2011&auto=format&fit=crop",
     color: "from-yellow-500 to-orange-500",
+    category: "Business",
+    modules: ["Basics of Accounting & Finance", "Tally Prime Setup & Navigation", "Inventory Management in Tally", "GST Filing & Taxation", "Payroll Processing", "MIS Reports & Final Accounts"],
+    skills: ["Tally Prime Proficiency", "GST Return Filing", "Inventory & Stock Management", "Financial Statement Preparation", "Payroll & TDS Management"],
+    careers: ["Accounts Executive", "Tally Operator", "GST Consultant", "Finance Assistant", "Tax Accountant"],
+    highlights: ["Tally Prime certified training", "GST & taxation focus", "Practical billing exercises", "Job-ready in 3 months"],
   },
   {
     id: "nielit",
@@ -79,6 +134,11 @@ export const courses = [
     duration: "Varies",
     image: "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?q=80&w=1974&auto=format&fit=crop",
     color: "from-indigo-500 to-purple-600",
+    category: "Software",
+    modules: ["O Level: IT Tools & Network Basics", "A Level: Programming & DBMS", "B Level: Advanced CS Topics", "C Level: Postgraduate Equivalent", "Exam Preparation & Mock Tests", "Government Job Awareness"],
+    skills: ["Programming (C, C++, Python)", "Database Management", "Networking Fundamentals", "Office Productivity Tools", "IT Security Basics"],
+    careers: ["Government IT Jobs", "PSU Data Entry Operator", "Software Developer", "Technical Support Engineer", "Computer Instructor"],
+    highlights: ["Nationally recognized certification", "Government job eligibility", "IICS is NIELIT accredited centre", "Coaching for all levels O/A/B/C"],
   },
 ];
 
