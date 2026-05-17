@@ -129,8 +129,8 @@ export default function Courses() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.92, y: 20 }}
                     transition={{ delay: idx * 0.06, duration: 0.4 }}
-                    whileHover={{ y: -10, scale: 1.03 }}
-                    className="group bg-white rounded-[32px] overflow-hidden border border-gray-100 hover:shadow-2xl hover:shadow-orange-500/15 transition-shadow duration-300 flex flex-col cursor-pointer"
+                    whileHover={{ y: -10, scale: 1.03, boxShadow: "0 30px 60px -10px rgba(234,88,12,0.28)" }}
+                    className="group bg-white rounded-[32px] overflow-hidden border border-gray-100 flex flex-col cursor-pointer"
                     style={{ transformOrigin: "center bottom" }}
                   >
                     <Link to={`/courses/${course.id}`} className="flex flex-col flex-1">
@@ -138,7 +138,7 @@ export default function Courses() {
                         <img src={course.image} alt={course.title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                        <div className={cn("absolute top-4 left-4 w-12 h-12 rounded-2xl flex items-center justify-center text-white bg-gradient-to-br shadow-lg", course.color)}>
+                        <div className={cn("absolute top-4 left-4 w-12 h-12 rounded-2xl flex items-center justify-center text-white bg-gradient-to-br shadow-lg transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110", course.color)}>
                           <Icon size={24} strokeWidth={1.5} />
                         </div>
                         <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-xs font-semibold text-gray-700 border border-white">

@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Code2, Database, Megaphone, Star, CheckCircle2, ChevronLeft, ChevronRight, Palette, Shield, TrendingUp, Trophy, Plus, Minus, GraduationCap } from "lucide-react";
 import { PageTransition } from "../components/PageTransition";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence, useInView, animate } from "framer-motion";
 import { courses, testmonials as testimonials } from "../data/mockData";
 import { cn } from "../lib/utils";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import awardCertificate from "@assets/WhatsApp-Image-2024-11-30-at-11.58.36-AM-1-1_1778990740643.webp";
 import awardCeremony1 from "@assets/cf402925-74f0-4445-8b0d-5edc2eb138a2_1778990740643.webp";
@@ -63,6 +63,27 @@ const placementRow2 = [
   { name: "BSNL", sector: "Government" },
   { name: "Byju's", sector: "EdTech" },
 ];
+
+function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [display, setDisplay] = useState("0");
+
+  useEffect(() => {
+    if (!isInView) return;
+    const controls = animate(0, to, {
+      duration: 2.2,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate(latest) {
+        const rounded = Math.round(latest);
+        setDisplay(to >= 1000 ? rounded.toLocaleString("en-IN") : rounded.toString());
+      },
+    });
+    return controls.stop;
+  }, [isInView, to]);
+
+  return <span ref={ref}>{display}{suffix}</span>;
+}
 
 function PlacementTicker({ direction, companies }: { direction: "left" | "right"; companies: { name: string; sector: string }[] }) {
   const duplicated = [...companies, ...companies, ...companies];
@@ -143,22 +164,34 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10 w-full mt-10 md:mt-0">
           <div className="max-w-2xl">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+            <motion.div
+              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm text-[var(--color-ink)] text-sm font-semibold mb-6 tracking-wide border border-orange-200 shadow-sm">
               Delhi's Trusted IT & NIELIT Training Institute
             </motion.div>
 
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+            <motion.h1
+              initial={{ opacity: 0, y: 32, filter: "blur(10px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.22, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="text-5xl lg:text-7xl font-serif font-medium leading-[1.1] mb-6 text-[var(--color-ink)] tracking-tight">
               Transforming Students Into <span className="italic text-orange-600 block">Tech Professionals.</span>
             </motion.h1>
 
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+            <motion.p
+              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.38, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-xl font-light">
               Industry-focused IT & NIELIT training programs designed for real careers, practical skills, and placement success.
             </motion.p>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+            <motion.div
+              initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.52, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col sm:flex-row flex-wrap gap-4 mb-10">
               <Link to="/courses" className="bg-orange-600 text-white px-8 py-4 rounded-full font-medium hover:bg-orange-700 shadow-sm shadow-orange-600/20 transition-all flex items-center justify-center gap-2 group w-full sm:w-auto">
                 Apply Now <ArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -171,7 +204,10 @@ export default function Home() {
               </a>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+            <motion.div
+              initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.68, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap gap-3 text-[var(--color-ink)]/80 font-medium text-xs md:text-sm">
               {["Government Certified Institute", "NIELIT / DOEACC Accredited Programs", "10+ Branches Across Delhi NCR", "Placement Assistance & Career Guidance"].map(badge => (
                 <span key={badge} className="flex items-center gap-2 bg-white/60 backdrop-blur-md px-3 py-2 rounded-full border border-gray-200 shadow-sm">
@@ -267,14 +303,20 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
-              { number: "25+", label: "Years of Excellence" },
-              { number: "50,000+", label: "Students Trained" },
-              { number: "10+", label: "Branches in Delhi NCR" },
-              { number: "500+", label: "Hiring Partners" },
+              { to: 25, suffix: "+", label: "Years of Excellence" },
+              { to: 50000, suffix: "+", label: "Students Trained" },
+              { to: 10, suffix: "+", label: "Branches in Delhi NCR" },
+              { to: 500, suffix: "+", label: "Hiring Partners" },
             ].map((stat, idx) => (
-              <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }}
+              <motion.div key={idx}
+                initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ delay: idx * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="text-center">
-                <div className="text-4xl md:text-5xl font-serif font-bold text-orange-400 mb-3">{stat.number}</div>
+                <div className="text-4xl md:text-5xl font-serif font-bold text-orange-400 mb-3">
+                  <CountUp to={stat.to} suffix={stat.suffix} />
+                </div>
                 <div className="text-zinc-400 text-sm font-medium uppercase tracking-wider">{stat.label}</div>
               </motion.div>
             ))}
@@ -490,20 +532,45 @@ export default function Home() {
       {/* CTA */}
       <section className="py-24 px-6 md:px-12 bg-orange-600 text-white overflow-hidden relative">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2000')] bg-cover bg-center opacity-10" />
+        {/* Animated glow orb */}
+        <motion.div
+          className="absolute w-[700px] h-[500px] bg-white/10 rounded-full blur-[100px] pointer-events-none"
+          animate={{ x: ["-15%", "15%", "-15%"], y: ["-10%", "10%", "-10%"] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+          <motion.h2
+            initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="text-4xl md:text-6xl font-serif font-medium mb-6 leading-tight">
             Ready to Transform Your Career?
           </motion.h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="text-orange-100 text-xl mb-10 font-light max-w-2xl mx-auto">
             Join thousands of successful IT professionals who started their journey at IICS. Admissions open for 2026.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.28, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/courses" className="bg-white text-orange-600 px-8 py-4 rounded-full font-semibold hover:bg-orange-50 transition-all flex items-center justify-center gap-2 group">
-              Explore Courses <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+            {/* Pulse-glow wrapper on primary button */}
+            <motion.div
+              className="rounded-full"
+              animate={{ boxShadow: ["0 0 0 0 rgba(255,255,255,0.4)", "0 0 0 14px rgba(255,255,255,0.08)", "0 0 0 0 rgba(255,255,255,0.0)"] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Link to="/courses" className="bg-white text-orange-600 px-8 py-4 rounded-full font-semibold hover:bg-orange-50 transition-all flex items-center justify-center gap-2 group">
+                Explore Courses <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
             <a href="tel:09540299944" className="border-2 border-white/50 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all flex items-center justify-center">
               Call +91 9540 299 944
             </a>
